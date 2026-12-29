@@ -1,4 +1,4 @@
-# Happy New Year, My Neha ❤️
+# Happy New Year, My ❤️
 
 ## Put it online (quickest)
 1. Unzip the project. The `dist` folder is already built.
