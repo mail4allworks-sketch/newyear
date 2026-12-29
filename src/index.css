@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@theme {
+  --color-night: #0a0d26; --color-indigo2: #1d2257; --color-wine: #6d2455;
+  --color-cream: #f7efe0; --color-gold: #d9b977; --color-ink: #2b2420;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-night); color: var(--color-cream); font-family: var(--font-sans); overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+.glass { background: rgba(247,239,224,.07); border: 1px solid rgba(217,185,119,.28); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 18px 50px rgba(0,0,0,.32); }
+.paper { background: linear-gradient(160deg,#fbf5e9,#efe3cc); color: var(--color-ink); box-shadow: 0 18px 45px rgba(0,0,0,.35); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:48px; padding:.7rem 1.5rem; border-radius:999px; background:linear-gradient(120deg,#e8cf94,#c9a35c); color:#2b1d10; font-weight:600; box-shadow:0 8px 28px rgba(217,185,119,.3); transition:transform .2s; }
+.btn:active { transform: scale(.96); }
+.opt { width:100%; min-height:48px; text-align:left; border-radius:16px; padding:.75rem 1rem; border:1px solid rgba(217,185,119,.35); background:rgba(247,239,224,.06); transition:background .2s; }
+.opt:hover:not(:disabled) { background: rgba(217,185,119,.18); }
+.opt.on { background:#d9b977; color:#2b1d10; }
+.opt.bad { background:#6d2455; }
+.spark { position:fixed; top:-12px; border-radius:50%; background:#f3d58c; box-shadow:0 0 8px #f3d58c; pointer-events:none; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate3d(var(--drift), 108vh, 0); } }
+.bulb { width:9px; height:13px; border-radius:50%; animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity:.3; box-shadow:none; } }
+@media (prefers-reduced-motion: reduce) { .spark { display:none } .bulb { animation:none } html { scroll-behavior:auto } }
